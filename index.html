@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pathform — Engineering from scratch</title>
-  <meta name="description" content="Study engineering from first principles with interactive computer labs, 30 quantitative problems and nine project briefs.">
+  <meta name="description" content="Study engineering with a programmable CPU pipeline, cache simulator, live signal plots, control systems and a recorder design capstone.">
   <meta name="theme-color" content="#080c11">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
@@ -19,6 +19,7 @@
         <a href="#fields">Disciplines</a>
         <a href="#roadmap">Roadmap</a>
         <a href="#practice">Practice</a>
+        <a href="#advanced">Advanced labs</a>
         <a href="#projects">Projects</a>
         <a href="#resources">Resources</a>
       </nav>
@@ -35,10 +36,11 @@
         <div class="intro">
           <div class="eyebrow"><span data-icon="chip"></span> Engineering curriculum</div>
           <h1>Engineering from<br>first principles<em>.</em></h1>
-          <p>Study nine disciplines through interactive labs, design projects and 30 quantitative problems.</p>
+          <p>Explore nine fields, from your first circuit to processor design, signal analysis and control systems.</p>
           <div class="actions">
-            <button class="btn primary" data-do="start"><span data-icon="book"></span><span id="start-label">Start learning</span></button>
-            <button class="btn" data-do="quiz"><span data-icon="compass"></span>Find my field</button>
+            <a class="btn primary" href="#advanced"><span data-icon="wave"></span>Advanced labs</a>
+            <button class="btn" data-do="start"><span data-icon="book"></span><span id="start-label">Start learning</span></button>
+
           </div>
         </div>
         <div class="blueprint">
@@ -46,10 +48,12 @@
         </div>
       </div>
     </section>
+    <div class="lab-ribbon"><div class="wrap" id="lab-ribbon"></div></div>
     <section id="fields" class="part">
       <div class="wrap">
         <div class="heading">
           <h2>Engineering disciplines</h2>
+          <button class="text-btn field-finder" data-do="quiz"><span data-icon="compass"></span>Find my field</button>
           <button class="text-btn" data-do="expand-fields" aria-expanded="false" aria-controls="fields-grid"><span data-icon="layout"></span><span>View all 9 fields</span></button>
         </div>
         <div class="grid" id="fields-grid"></div>
@@ -96,12 +100,13 @@
           <div class="intro">
             <div class="course-path"><a href="#fields">Engineering fields</a><span aria-hidden="true">/</span> Computer</div>
             <h1 id="course-title" tabindex="-1">Computer<br><em>engineering</em></h1>
-            <p>Explore digital logic, CPU timing and memory. Then design a camera system under real performance constraints.</p>
+            <p>Learn digital logic, then schedule instructions, tune cache performance and design a vibration recorder.</p>
             <div class="actions" id="course-actions"></div>
           </div>
           <div class="blueprint" id="board-art"></div>
         </div>
       </div>
+      <div class="lab-ribbon"><div class="wrap" id="course-ribbon"></div></div>
       <div class="part wrap" id="camera-console"></div>
       <div class="part wrap course-layout">
         <div>
@@ -151,6 +156,7 @@
         <div class="resource-grid" id="course-resources"></div>
       </div>
     </section>
+    <section id="studio" hidden aria-labelledby="studio-title"></section>
   </main>
   <footer>
     <div class="wrap"><a class="brand" href="#home"><img src="assets/mark.svg" width="29" height="32" alt="">Pathform</a><p id="storage-status">Progress is saved in this browser.</p><a href="#home">Back to top</a></div>
@@ -170,6 +176,9 @@
   <script src="problems.js"></script>
   <script src="computer.js"></script>
   <script src="camera.js"></script>
+  <script src="lab-models.js"></script>
+  <script src="lab-course.js"></script>
+  <script src="studio.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

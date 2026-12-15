@@ -2,6 +2,11 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const paths = {
+  wave:'<path d="M2 12h4l3-9 5 18 3-9h5"/>',
+  stack:'<path d="m12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5"/>',
+  tune:'<path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h9m4 0h5"/><circle cx="9" cy="6" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="15" cy="18" r="2"/>',
+  restart:'<path d="M4 5v6h6M5 10a8 8 0 1 1 1 8"/>',
+  notes:'<path d="M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h3M3 7h3m-3 5h3m-3 5h3"/>',
   chip:'<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3M19 9h3m-3 6h3M9 9h6v6H9Z"/>',
   chart:'<path d="M4 20v-5m5.3 5V9m5.4 11V4M20 20V12" stroke-width="2.6"/>',
   menu:'<path d="M3 5h18M3 12h18M3 19h18"/>',
@@ -193,6 +198,9 @@ function progressView(){
     <h3>Computer engineering</h3>${courseBar()}
     ${action("field",icon("chip")+"Open computer engineering",computerId,"text-btn more")}
     <p>Camera lab · ${data.cameraSolved?"Design target reached":"Target in progress"}</p>
+    <h3>Advanced labs</h3>
+    <p>${Studio.completed()} of 15 checkpoints passed</p>
+    ${StudioCourse.map((l,k)=>`<a class="lesson-row" href="${l.hash}" data-studio-link>${icon(l.icon)}${l.title}<small>${Studio.completed(k)} / 3</small></a>`).join("")}
     <h3>Problem sets</h3>
     <p>${data.solved.length} of ${problemCount} problems solved</p>
     ${order.map(i=>action("problem",icon(fields[i].icon)+fields[i].name+'<small>'+solvedCount(i)+' of '+sets[i].length+'</small>',firstProblem(i),"lesson-row")).join("")}
@@ -273,6 +281,7 @@ function toggleMenu(open){
 document.addEventListener("click",e=>{
   const control=e.target.closest("[data-do]");
   if(!e.target.closest(".mobile-menu")&&$("#nav").classList.contains("open"))toggleMenu(false);
+  if(e.target.closest("[data-studio-link]")&&panel.open)panel.close();
   if(!control)return;
   const op=control.dataset.do,i=Number(control.dataset.i||0);
   switch(op){
@@ -325,12 +334,13 @@ document.addEventListener("keydown",e=>{
 });
 const navLinks=$$("#nav a");
 function markSection(){
-  if(location.hash===courseHash){navLinks.forEach(a=>a.hash==="#fields"?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));return}
+  if(Studio.index()>=0){navLinks.forEach(a=>a.hash==="#advanced"?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));return}
+  if(location.hash===courseHash||location.hash==="#camera-console"){navLinks.forEach(a=>a.hash==="#fields"?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));return}
   let active=navLinks[0];
-  for(const a of navLinks)if($(a.hash).getBoundingClientRect().top<window.innerHeight*.32)active=a;
+  for(const a of navLinks)if(a.hash!=="#advanced"&&$(a.hash).getBoundingClientRect().top<window.innerHeight*.32)active=a;
   if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-3)active=navLinks.at(-1);
   navLinks.forEach(a=>a===active?a.setAttribute("aria-current","location"):a.removeAttribute("aria-current"));
 }
-courseInit();practiceGrid();switchPage();
+courseInit();practiceGrid();Studio.init();switchPage();
 window.addEventListener("hashchange",switchPage);
 window.addEventListener("scroll",markSection,{passive:true});window.addEventListener("resize",markSection);markSection();

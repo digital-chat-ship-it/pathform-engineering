@@ -72,7 +72,7 @@ function courseBar(){
 function courseRender(){
   const f=fields[computerId],next=courseNext();
   const start=next<0?"Review lessons":data.course.last===null?"Start course":"Continue course";
-  $("#course-actions").innerHTML=action("computer",icon("book")+start,Math.max(0,next),"btn primary")+action("camera",icon("chart")+"Design lab",0,"btn");
+  $("#course-actions").innerHTML=action("computer",icon("book")+start,Math.max(0,next),"btn primary")+'<a class="btn" href="#advanced">'+icon("wave")+'Advanced labs</a>';
   $("#course-save").innerHTML=saveField(computerId,true);
   $("#course-progress").innerHTML=courseBar();
   $("#course-list").innerHTML=courseLessons.map((l,i)=>{
@@ -90,20 +90,26 @@ function courseInit(){
   courseRender();setupCamera();
 }
 function switchPage(){
-  const course=location.hash===courseHash;
+  const course=location.hash===courseHash||location.hash==="#camera-console",lab=Studio.index();
   if(panel.open)panel.close();
-  $("#overview").hidden=course;
+  $("#overview").hidden=course||lab>=0;
+  $("#studio").hidden=lab<0;
   $("#computer-engineering").hidden=!course;
   document.title=course?"Computer engineering — Pathform":"Pathform — Engineering from scratch";
-  if(course){
+  if(lab>=0){
+    Studio.mount(lab);
+    window.scrollTo({top:0,behavior:"instant"});
+    $("#studio-title").focus({preventScroll:true});
+  }else if(course){
     courseRender();
     window.scrollTo({top:0,behavior:"instant"});
     $("#course-title").focus({preventScroll:true});
+    if(location.hash==="#camera-console")$("#camera-console").scrollIntoView({behavior:"instant"});
   }else{
     const section=["#home","#fields","#roadmap","#practice","#projects","#resources","#main"].includes(location.hash)?location.hash:"#home";
     if(pageWasCourse)$(section).scrollIntoView({behavior:"instant"});
   }
-  pageWasCourse=course;
+  pageWasCourse=course||lab>=0;
   markSection();
 }
 let pageWasCourse=false;
